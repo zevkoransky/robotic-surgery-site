@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is Robotic Surgery Beneficial?</title>
+  <meta name="description" content="You're the surgeon. Pick an operation, choose how to do it, and see who gains and who pays.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="site-header">
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#operate" data-nav="operate">Operate</a></li>
+        <li><a href="#how" data-nav="how">How surgery is done</a></li>
+        <li><a href="#big-picture" data-nav="big-picture">Big picture</a></li>
+        <li><a href="#ask" data-nav="ask">Ask your surgeon</a></li>
+        <li><a href="#sources" data-nav="sources">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <dialog id="primer-dialog" aria-labelledby="primer-dialog-title">
+    <div id="primer-dialog-body"></div>
+  </dialog>
+
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <div id="live" class="visually-hidden" aria-live="polite"></div>
+
+  <noscript><p class="wrap">This interactive site needs JavaScript turned on.</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
