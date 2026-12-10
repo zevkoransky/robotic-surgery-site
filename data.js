@@ -47,11 +47,13 @@ window.SITE = {
       hookSrc: "catto2022",
       standard: "open", // the usual method for this operation, marked "Standard" on screen
       hotspot: { x: 548, y: 325 },
-      chart: "images/1-bladder-removal.png",
-      chartApproaches: ["robotic", "open"], // the chart is shown only for these approaches
+      // charts: the chart version for each picked approach (the picked approach's bars are colored).
+      // An approach with no entry shows no chart.
+      charts: { robotic: "images/1-bladder-removal-robotic.png", open: "images/1-bladder-removal-open.png" },
       chartAlt: "Robotic bladder removal had fewer readmissions (22% vs 32%), wound problems (5.6% vs 17.3%) and blood clots (1.9% vs 8.3%) than open.",
       chartClaim: "Robotic patients had fewer readmissions, wound problems and blood clots than open patients.",
       chartLimit: "Counts only the first 90 days, and no full cost study exists yet.",
+      chartClaims: { open: "Open patients had more readmissions, wound problems and blood clots than robotic patients." }, // replaces chartClaim for these picked approaches
       strength: [{ level: "strong", note: "iROC randomized trial, 338 patients (Catto et al., 2022)." }],
       replaces: "open",
       map: { benefit: 0.88, cost: 0.38, key: "Readmissions 22% robotic vs. 32% open", source: "catto2022" },
@@ -83,11 +85,11 @@ window.SITE = {
       hookSrc: "cooper2023",
       standard: "open", // the usual method for this operation, marked "Standard" on screen
       hotspot: { x: 598, y: 336 },
-      chart: "images/2-rectal-cancer-surgery.png",
-      chartApproaches: ["robotic", "laparoscopic", "open"], // the chart is shown only for these approaches
+      charts: { robotic: "images/2-rectal-cancer-surgery-small-incision.png", laparoscopic: "images/2-rectal-cancer-surgery-small-incision.png", open: "images/2-rectal-cancer-surgery-open.png" },
       chartAlt: "Average hospital stay was 4.4 days with small-incision rectal surgery vs 8.5 days open.",
       chartClaim: "Small-incision surgery, robotic or laparoscopic, about halved the hospital stay compared with open.",
       chartLimit: "Records from one hospital, not a randomized trial, and robotic and laparoscopic share one bar.",
+      chartClaims: { open: "Open surgery about doubled the hospital stay compared with small-incision surgery." }, // replaces chartClaim for these picked approaches
       // TODO: "UM BWMC" may need spelling out for general readers.
       strength: [{ level: "limited", note: "One hospital, 122 operations over 10 years, at UM BWMC (Cooper et al., 2023)." }],
       replaces: "open",
@@ -126,11 +128,11 @@ window.SITE = {
       hookSrc: "petro2020",
       standard: "laparoscopic", // the usual method for this operation, marked "Standard" on screen
       hotspot: { x: 500, y: 325 },
-      chart: "images/3-belly-wall-hernia.png",
-      chartApproaches: ["robotic", "laparoscopic"], // the chart is shown only for these approaches
+      charts: { robotic: "images/3-belly-wall-hernia-robotic.png", laparoscopic: "images/3-belly-wall-hernia-laparoscopic.png" },
       chartAlt: "Robotic belly-wall hernia repair took a median 146 minutes vs 94 laparoscopic, with the same recovery.",
       chartClaim: "Robotic repair took 52 minutes longer than laparoscopic, with the same recovery.",
       chartLimit: "Compares only robotic and laparoscopic, and shows operating time rather than full cost.",
+      chartClaims: { laparoscopic: "Laparoscopic repair took 52 minutes less than robotic, with the same recovery." }, // replaces chartClaim for these picked approaches
       strength: [
         { level: "strong", note: "Robotic vs. laparoscopic: two randomized trials (Olavarria et al., 2020; Petro et al., 2020)." },
         { level: "moderate", note: "Open vs. robotic: a review of 25 studies (Ye et al., 2021)." }
@@ -170,11 +172,11 @@ window.SITE = {
       hookSrc: "sheetz2020",
       standard: "laparoscopic", // the usual method for this operation, marked "Standard" on screen
       hotspot: { x: 568, y: 352 },
-      chart: "images/4-groin-hernia.png",
-      chartApproaches: ["robotic", "laparoscopic"], // the chart is shown only for these approaches
+      charts: { robotic: "images/4-groin-hernia-robotic.png", laparoscopic: "images/4-groin-hernia-laparoscopic.png" },
       chartAlt: "Robotic groin hernia repair cost $3,258 per case vs $1,421 laparoscopic.",
       chartClaim: "Robotic repair cost more than twice as much per case as laparoscopic.",
       chartLimit: "Costs come from one trial (RIVAL). A third trial found fewer complications with robotic repair, but only with very experienced robotic surgeons.",
+      chartClaims: { laparoscopic: "Laparoscopic repair cost less than half as much per case as robotic." }, // replaces chartClaim for these picked approaches
       strength: [{ level: "contested", note: "Three randomized trials disagree (Prabhu et al., 2020; Angehrn et al., 2026; Valorenzos et al., 2025)." }],
       replaces: "laparoscopic",
       map: { benefit: 0.4, cost: 0.86, key: "$3,258 robotic vs. $1,421 laparoscopic per case", source: "prabhu2020" },
@@ -210,11 +212,11 @@ window.SITE = {
       treats: "Removes the gallbladder, usually because of painful gallstones.",
       standard: "laparoscopic", // the usual method for this operation, marked "Standard" on screen
       hotspot: { x: 440, y: 346 },
-      chart: "images/5-gallbladder-removal.png",
-      chartApproaches: ["robotic", "laparoscopic"], // the chart is shown only for these approaches
+      charts: { robotic: "images/5-gallbladder-removal-robotic.png", laparoscopic: "images/5-gallbladder-removal-laparoscopic.png" },
       chartAlt: "Bile duct injuries needing repair: 0.7% robotic vs 0.2% laparoscopic in 2010–2019, and 0.38% vs 0.18% in 2020–2023.",
       chartClaim: "Robotic removal had more bile duct injuries than laparoscopic in both periods, though the gap narrowed in 2020–2023.",
       chartLimit: "Based on Medicare records, not a randomized trial, and these injuries are rare with either approach (under 1%).",
+      chartClaims: { laparoscopic: "Laparoscopic removal had fewer bile duct injuries than robotic in both periods." }, // replaces chartClaim for these picked approaches
       strength: [{ level: "moderate", note: "Large Medicare record studies (Kalata et al., 2023; Mullens et al., 2025, 2026; Woldehana et al., 2025)." }],
       replaces: "laparoscopic",
       map: { benefit: 0.12, cost: 0.8, key: "Bile duct injuries 0.7% robotic vs. 0.2% laparoscopic", source: "kalata2023" },
@@ -253,8 +255,7 @@ window.SITE = {
       hookSrc: "neuner2012",
       standard: "open", // the usual method for this operation, marked "Standard" on screen
       hotspot: { x: 575, y: 314 },
-      chart: "images/6-prostate-removal.png",
-      chartApproaches: ["robotic", "open"], // the chart is shown only for these approaches
+      charts: { robotic: "images/6-prostate-removal.png", open: "images/6-prostate-removal.png" }, // no difference: both bars yellow either way
       chartAlt: "Urinary function scores were about the same for robotic and open prostate removal at 6 weeks (71.1 vs 74.5) and 12 weeks (82.5 vs 83.8).",
       chartClaim: "Robotic and open patients had about the same urinary function at 6 and 12 weeks.",
       chartLimit: "Shows early results only, up to 12 weeks, and the trial didn't include laparoscopic surgery.",

@@ -507,14 +507,16 @@
       return '<a class="approach-btn ' + x + '" href="#result-' + id + "-" + x + '" style="text-decoration:none"><span>' + swatch(x) + esc(S.approaches[x].label) + "</span></a>";
     }).join("");
 
-    var showChart = !op.chartApproaches || op.chartApproaches.indexOf(a) > -1;
+    var chartSrc = op.charts ? op.charts[a] : null;
+    var showChart = !!chartSrc;
+    var chartClaim = (op.chartClaims && op.chartClaims[a]) || op.chartClaim;
     var std = op.standard;
     var stdTag = !std ? "" : std === a
       ? '<span class="std-pill">★ Standard method</span>'
       : '<span class="std-note">Standard method: <a href="#result-' + id + "-" + std + '">' + esc(S.approaches[std].label) + "</a></span>";
     var figure = showChart
-      ? '<figure class="chart"><img src="' + esc(op.chart) + '" alt="' + esc(op.chartAlt) + '" width="1200" height="750">' +
-        (op.chartClaim ? '<figcaption><p><strong>What it shows:</strong> ' + esc(op.chartClaim) + "</p>" +
+      ? '<figure class="chart"><img src="' + esc(chartSrc) + '" alt="' + esc(op.chartAlt) + '" width="1200" height="750">' +
+        (chartClaim ? '<figcaption><p><strong>What it shows:</strong> ' + esc(chartClaim) + "</p>" +
           (op.chartLimit ? '<p><strong>Limits:</strong> ' + esc(op.chartLimit) + "</p>" : "") + "</figcaption>" : "") + "</figure>"
       : "";
     app.innerHTML =
