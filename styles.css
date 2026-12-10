@@ -390,3 +390,58 @@ dialog .wrap { padding: 28px 20px; }
   .operate-page .progress-row { margin-top: 6px; padding-top: 6px; }
   .operate-page .progress-row .btn { min-height: 36px; padding: 5px 14px; }
 }
+
+/* ---------- Other pages: each fits one laptop screen (Sources can scroll) ---------- */
+/* refit() in app.js also shortens the bellies and the map if a page would still scroll. */
+@media (min-width: 901px) {
+  .fit-page { padding-block: 18px 16px; }
+  .fit-page.narrow { max-width: 900px; }
+  .fit-page h1, .primer h2 { font-size: clamp(1.5rem, 2.3vw, 2.05rem); margin-bottom: .35em; text-wrap: balance; }
+  .fit-page .lead { font-size: 1.02rem; margin: 0 0 10px; }
+  .fit-page p { margin: 0 0 10px; }
+  .fit-page .btn-row { margin-top: 14px; }
+  .fit-page .btn { min-height: 44px; padding: 8px 18px; }
+  .why-page, .ask-page { padding-top: 28px; }
+  .why-page h1, .ask-page h1 { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
+  .why-page p, .ask-page .lead { font-size: 1.08rem; }
+
+  /* How surgery is done (also the pop-up before the first result) */
+  .primer .methods { margin-top: 10px; gap: 14px; }
+  .primer .method { padding: 12px; }
+  .primer .method svg { max-height: clamp(80px, calc(100vh - 430px), 200px); }
+  .primer .method h3 { margin: 6px 0 4px; }
+  .primer .method .desc { min-height: 0; margin: 0; font-size: .92rem; }
+
+  /* Big picture: the map beside its legend, note and buttons */
+  .bp-page { max-width: 1240px; }
+  .bp-grid { display: grid; grid-template-columns: auto minmax(300px, 420px); gap: 28px; align-items: center; justify-content: start; }
+  .bp-page .map-wrap { margin: 0; min-width: 0; }
+  .bp-page .map-wrap svg { width: auto; max-width: 100%; height: min(calc(100vh - 190px), 620px); aspect-ratio: 680 / 500; }
+  .bp-side .legend { flex-direction: column; gap: 8px; margin: 0; }
+  .bp-side .caption { margin: 12px 0 0; font-size: .9rem; }
+  .bp-side .btn-row { flex-direction: column; align-items: stretch; margin-top: 16px; gap: 10px; }
+  .bp-side .btn { justify-content: center; text-align: center; font-size: .95rem; }
+
+  /* Why use robots */
+  .why-page .bignum { margin: 14px 0; padding: 18px 16px; }
+  .why-page .bignum .n { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+  .why-page .bignum .arrow { font-size: 2.4rem; }
+
+  /* Ask your surgeon */
+  .ask-page .questions { margin: 12px 0; }
+  .ask-page .questions li { padding: 10px 14px 10px 58px; margin-bottom: 8px; font-size: 1.05rem; }
+  .ask-page .questions li::before { width: 30px; height: 30px; }
+  .ask-page .takeaway { margin-top: 16px; padding: 14px 18px; font-size: 1rem; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .fit-page { padding-block: 10px 8px; }
+  .primer h1, .primer h2, .bp-page h1 { font-size: 1.45rem; }
+  .primer .lead, .bp-page .lead, .bp-page p { font-size: .95rem; }
+  .why-page, .ask-page { padding-top: 16px; }
+  .why-page h1, .ask-page h1 { font-size: 1.8rem; }
+  .why-page p, .ask-page .lead { font-size: 1rem; }
+  .why-page .bignum { padding: 12px 16px; }
+  .why-page .bignum .n { font-size: 3rem; }
+  .ask-page .questions li { padding: 8px 12px 8px 54px; font-size: 1rem; }
+  .ask-page .takeaway { margin-top: 12px; padding: 10px 16px; }
+}

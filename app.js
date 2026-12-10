@@ -446,7 +446,7 @@
     var buttons = continueTarget
       ? '<a class="btn" href="' + continueTarget + '" data-dialog-continue>Got it, show my result →</a><a class="btn secondary" href="#operate" data-dialog-close>Back to the patient</a>'
       : '<a class="btn" href="#operate">Back to the patient</a>';
-    return '<div class="wrap"><h2 id="' + headingId + '">A robot doesn\'t operate on its own, and it isn\'t the only small-incision option.</h2>' +
+    return '<div class="wrap primer fit-page"><h2 id="' + headingId + '">A robot doesn\'t operate on its own, and it isn\'t the only small-incision option.</h2>' +
       '<p class="lead">Hover over or tap each belly to see where the surgeon cuts.</p>' +
       '<div class="methods">' + m + '</div><div class="btn-row">' + buttons + "</div></div>";
   }
@@ -465,6 +465,7 @@
     nav("how"); setTitle("How surgery is done");
     app.innerHTML = primerHTML("how-title").replace("<h2 ", "<h1 ").replace("</h2>", "</h1>");
     wireMethods(app);
+    fitPage($all(".method svg", app), 80);
   }
 
   function openPrimerDialog(target) {
@@ -579,6 +580,32 @@
   }
   window.addEventListener("resize", fitRoom);
 
+  // The same idea for the other pages: the given pictures get shorter until the page fits.
+  var fitTargets = null, fitMin = 0;
+  function fitPage(els, min) {
+    fitTargets = els; fitMin = min;
+    refit();
+  }
+  function refit() {
+    var els = (fitTargets || []).filter(function (el) { return app.contains(el); });
+    if (!els.length) return;
+    var set = function (h) { els.forEach(function (el) { el.style.maxHeight = h; }); };
+    set("");
+    if (window.innerWidth <= 900) return;
+    var fits = function () { return document.documentElement.scrollHeight <= window.innerHeight; };
+    if (fits()) return;
+    var hi = Math.floor(els[0].getBoundingClientRect().height), lo = fitMin;
+    set(lo + "px");
+    if (!fits()) return;
+    while (hi - lo > 4) {
+      var mid = Math.floor((lo + hi) / 2);
+      set(mid + "px");
+      if (fits()) lo = mid; else hi = mid;
+    }
+    set(lo + "px");
+  }
+  window.addEventListener("resize", refit);
+
   // ---------- big picture ----------
   function renderBigPicture() {
     nav("big-picture"); setTitle("The big picture");
@@ -633,20 +660,21 @@
       "</g>" + dots + "</svg>";
 
     app.innerHTML =
-      '<div class="wrap">' +
+      '<div class="wrap fit-page bp-page">' +
       '<h1>The robot pays off where it replaces open surgery.</h1>' +
       '<p class="lead">Each mark is one operation done robotically. Hover over or tap a mark for its key number, and click it to open that operation.</p>' +
-      '<div class="map-wrap">' + svg + "</div>" +
-      '<div class="legend" aria-label="Legend">' +
+      '<div class="bp-grid"><div class="map-wrap">' + svg + "</div>" +
+      '<div class="bp-side"><div class="legend" aria-label="Legend">' +
       '<span><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="var(--open)" stroke="var(--open)" stroke-width="3"/></svg>Circle: robot replaces open surgery</span>' +
       '<span><svg width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="14" height="14" transform="rotate(45 11 11)" fill="var(--lap)" stroke="var(--lap)" stroke-width="3"/></svg>Diamond: robot replaces laparoscopy</span>' +
       '<span><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#fff" stroke="#586473" stroke-width="3"/></svg>Outline: not tried yet · Filled: tried</span>' +
       "</div>" +
       '<p class="caption">Dot positions are ratings based on published studies, not a single measured number. Bladder surgery\'s cost position is the least certain, because it rests on fewer readmissions rather than a full cost study.</p>' +
       '<div class="btn-row"><a class="btn" href="#why">Next: Why use robots for routine surgery? →</a><a class="btn secondary" href="#operate">Back to the patient</a>' + resetButton() + "</div>" +
-      "</div>";
+      "</div></div></div>";
 
     wireReset();
+    fitPage($all(".bp-page .map-wrap svg", app), 260);
     $all(".map-dot", app).forEach(function (g) {
       var open = function () { hideTip(); location.hash = "#result-" + g.getAttribute("data-op") + "-robotic"; };
       var show = function () { showTip(g, g.getAttribute("data-tip"), true); };
@@ -667,7 +695,7 @@
   function renderWhy() {
     nav("big-picture"); setTitle("Why use robots for routine surgery?");
     app.innerHTML =
-      '<div class="wrap narrow">' +
+      '<div class="wrap narrow fit-page why-page">' +
       "<h1>A robot is expensive to own, so hospitals keep it busy.</h1>" +
       '<p>Each robotic operation carries about $1,701 in equipment costs (<a href="#sources-childers2018">Childers &amp; Maggard-Gibbons, 2018</a>), so hospitals fill the robot\'s schedule with common operations.</p>' +
       '<div class="bignum" role="img" aria-label="Robotic groin hernia repair went from 0.7% of cases in 2012 to 28.8% in 2018, in 73 Michigan hospitals.">' +
@@ -687,7 +715,7 @@
   function renderAsk() {
     nav("ask"); setTitle("Ask your surgeon");
     app.innerHTML =
-      '<div class="wrap narrow">' +
+      '<div class="wrap narrow fit-page ask-page">' +
       "<h1>Before surgery, ask what the robot is replacing.</h1>" +
       "<p class=\"lead\">\"Robotic\" doesn't automatically mean better. The useful question is whether it beats the other small-incision option for your operation.</p>" +
       '<ol class="questions">' + QUESTIONS.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol>" +
