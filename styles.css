@@ -339,3 +339,54 @@ dialog .wrap { padding: 28px 20px; }
 .hook-src { font-size: .85rem; font-weight: 400; white-space: nowrap; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; filter: none; }
 .reset-btn { font-weight: 600; }
+
+/* ---------- Operating room: fits one laptop screen ---------- */
+/* The room sits beside a small panel with the current step; the operation list, the
+   fact line and progress sit below. fitRoom() in app.js narrows the room if needed. */
+.op-side .how-link { display: inline-block; margin-top: 10px; font-size: .95rem; }
+.meet { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .9rem; line-height: 1.4; color: var(--ink); }
+.meet li { display: flex; gap: 8px; align-items: baseline; margin: 0; }
+.meet .sw { flex: none; width: 12px; height: 12px; border-radius: 3px; display: inline-block; transform: translateY(1px); }
+.meet .open .sw { background: var(--open); } .meet .laparoscopic .sw { background: var(--lap); } .meet .robotic .sw { background: var(--robotic); }
+@media (min-width: 901px) {
+  .operate-page { max-width: 1240px; padding-block: 10px 10px; }
+  .operate-page h1 { font-size: clamp(1.5rem, 2.3vw, 2rem); margin: 0; }
+  .operate-page .lead { font-size: 1rem; margin: 2px auto 8px; max-width: none; }
+  .op-grid { display: flex; gap: 14px; justify-content: center; align-items: stretch; }
+  .op-grid .room { flex: 0 1 auto; width: min(100%, calc((100vh - 330px) * 1.835)); min-width: 0; margin: 0; align-self: flex-start; }
+  .op-side { flex: 1 0 320px; max-width: 400px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; }
+  .op-side .step { margin: 0 0 10px; font-size: .98rem; line-height: 1.45; }
+  .op-side .picked { background: none; padding: 0; margin: 0; }
+  .op-side .approach-row { flex-direction: column; gap: 8px; }
+  .op-side .approach-row .approach-btn { width: 100%; min-height: 42px; padding: 6px 12px; font-size: 1rem; flex-wrap: wrap; justify-content: flex-start; gap: 4px 8px; }
+  .op-side .approach-row .approach-btn > span[aria-hidden="true"] { margin-left: auto; }
+  .op-side .approach-btn .std-pill { margin-left: auto; margin-right: 0; }
+  .op-side .approach-btn .std-pill + span[aria-hidden="true"] { margin-left: 0; }
+  .op-side .approach-btn .why { flex-basis: 100%; font-size: .8rem; line-height: 1.35; }
+  .op-side .how-link { margin-top: auto; padding-top: 10px; font-size: .9rem; }
+  .operate-page .chips { margin-top: 8px; gap: 6px; justify-content: center; }
+  .operate-page .chip { min-height: 38px; padding: 5px 13px; font-size: .92rem; }
+  .operate-page .hook { font-size: 1.05rem; max-width: 52em; margin: 8px auto 0; }
+  .operate-page .progress-row { margin-top: 8px; padding-top: 8px; gap: 10px 28px; justify-content: center; }
+  .operate-page .progress-row .btn-row { align-items: center; }
+  .operate-page .progress-row .btn { min-height: 40px; padding: 7px 16px; }
+}
+/* Short laptop windows (a 768px-tall screen once the browser's bars are counted) */
+@media (min-width: 901px) and (max-height: 700px) {
+  .operate-page { padding-block: 6px 6px; }
+  .op-grid .room { width: min(100%, calc((100vh - 290px) * 1.835)); }
+  .operate-page h1 { font-size: 1.4rem; }
+  .operate-page .lead { font-size: .92rem; margin: 0 auto 6px; }
+  .op-side { padding: 10px 12px; }
+  .op-side .step { font-size: .9rem; line-height: 1.4; margin-bottom: 8px; }
+  .op-side .approach-row { gap: 6px; }
+  .op-side .approach-row .approach-btn { min-height: 36px; padding: 4px 12px; font-size: .95rem; }
+  .op-side .approach-btn .why { font-size: .76rem; }
+  .op-side .how-link { font-size: .85rem; padding-top: 8px; }
+  .meet { font-size: .84rem; gap: 6px; line-height: 1.35; }
+  .operate-page .chips { margin-top: 6px; }
+  .operate-page .chip { min-height: 34px; padding: 4px 12px; font-size: .88rem; }
+  .operate-page .hook { font-size: .98rem; margin-top: 6px; }
+  .operate-page .progress-row { margin-top: 6px; padding-top: 6px; }
+  .operate-page .progress-row .btn { min-height: 36px; padding: 5px 14px; }
+}

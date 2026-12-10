@@ -131,13 +131,14 @@
   var roomStandard = null; // the picked operation's usual method, set by roomSVG
   function stationLabel(a, cx, cy, text) {
     var std = roomStandard === a;
-    var w = text.length * 8.2 + 44 + (std ? 96 : 0);
-    var x0 = cx - w / 2;
+    var tw = text.length * 9.4;
+    var w = 34 + tw + (std ? 112 : 16);
+    var x0 = cx - w / 2, px0 = x0 + 34 + tw + 10;
     return '<g class="st-label' + (std ? " standard" : "") + '"><rect x="' + x0 + '" y="' + (cy - 16) + '" width="' + w + '" height="32" rx="16" fill="#fff" stroke="' + APPROACH_INK[a] + '" stroke-width="2"/>' +
       '<rect x="' + (x0 + 14) + '" y="' + (cy - 6) + '" width="12" height="12" rx="3" fill="' + S.approaches[a].color + '"/>' +
       '<text x="' + (x0 + 34) + '" y="' + (cy + 5) + '" font-size="15" font-weight="700" fill="' + APPROACH_INK[a] + '">' + esc(text) + "</text>" +
-      (std ? '<rect x="' + (x0 + w - 100) + '" y="' + (cy - 12) + '" width="92" height="24" rx="12" fill="#1d2733"/>' +
-        '<text x="' + (x0 + w - 54) + '" y="' + (cy + 5) + '" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">★ Standard</text>' : "") +
+      (std ? '<rect x="' + px0 + '" y="' + (cy - 12) + '" width="92" height="24" rx="12" fill="#1d2733"/>' +
+        '<text x="' + (px0 + 46) + '" y="' + (cy + 5) + '" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">★ Standard</text>' : "") +
       "</g>";
   }
 
@@ -318,7 +319,10 @@
 
     var step;
     if (!op) {
-      step = '<p class="step"><span class="step-n">Step 1 of 2</span> Click a glowing spot on the patient, or pick an operation here:</p>';
+      step = '<p class="step"><span class="step-n">Step 1 of 2</span> Click a glowing spot on the patient, or pick an operation from the list below the room.</p>' +
+        '<ul class="meet" aria-label="The three surgeons in the room">' + METHODS.map(function (x) {
+          return '<li class="' + x.key + '">' + swatch(x.key) + "<span><strong>" + esc(x.title) + ".</strong> " + esc(x.desc) + "</span></li>";
+        }).join("") + "</ul>";
     } else {
       var btns = APPROACH_ORDER.map(function (a) {
         var label = S.approaches[a].label;
@@ -339,17 +343,17 @@
     app.innerHTML =
       '<div class="wrap operate-page">' +
       '<div class="center"><h1>' + esc(S.title) + '</h1><p class="lead">' + esc(S.subtitle) + "</p></div>" +
-      '<div class="room">' + roomSVG(op ? op.id : null) + "</div>" +
-      step +
+      '<div class="op-grid"><div class="room">' + roomSVG(op ? op.id : null) + "</div>" +
+      '<div class="op-side">' + step + '<a class="how-link" href="#how">New to this? See the 3 ways surgeons operate →</a></div></div>' +
       '<ul class="chips" aria-label="Operations">' + chips + "</ul>" +
       '<p class="hook" aria-live="polite">' + esc(op && op.hook ? op.hook : S.hook) +
         (op && op.hook && op.hookSrc && S.sources[op.hookSrc] ? ' <a class="hook-src" href="#sources-' + op.hookSrc + '">(' + esc(S.sources[op.hookSrc].short) + ")</a>" : "") + "</p>" +
       '<div class="progress-row"><span class="count">Operations tried: ' + tried.length + " of " + S.operations.length + "</span>" +
-      '<div class="btn-row" style="margin:0">' + bigPictureButton() + resetButton() + "</div>" +
-      '<a href="#how">New to this? See the 3 ways surgeons operate →</a></div>' +
+      '<div class="btn-row" style="margin:0">' + bigPictureButton() + resetButton() + "</div></div>" +
       "</div>";
 
     wireReset();
+    fitRoom();
 
     // picking the operation
     $all(".hotspot, .chips .chip", app).forEach(function (el) {
@@ -552,6 +556,27 @@
     if (over > 0) img.style.maxHeight = Math.max(200, img.getBoundingClientRect().height - over - 2) + "px";
   }
   window.addEventListener("resize", fitResult);
+
+  // The operating room page fits one laptop screen: if the page would scroll, the drawing
+  // gets narrower (and so shorter). It picks the widest drawing that still fits.
+  function fitRoom() {
+    var room = $(".operate-page .room", app);
+    if (!room) return;
+    room.style.width = "";
+    if (window.innerWidth <= 900) return;
+    var fits = function () { return document.documentElement.scrollHeight <= window.innerHeight; };
+    if (fits()) return;
+    var hi = Math.floor(room.getBoundingClientRect().width), lo = 440;
+    room.style.width = lo + "px";
+    if (!fits()) return;
+    while (hi - lo > 4) {
+      var mid = Math.floor((lo + hi) / 2);
+      room.style.width = mid + "px";
+      if (fits()) lo = mid; else hi = mid;
+    }
+    room.style.width = lo + "px";
+  }
+  window.addEventListener("resize", fitRoom);
 
   // ---------- big picture ----------
   function renderBigPicture() {
