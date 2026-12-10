@@ -346,8 +346,9 @@
       '<div class="op-grid"><div class="room">' + roomSVG(op ? op.id : null) + "</div>" +
       '<div class="op-side">' + step + '<a class="how-link" href="#how">New to this? See the 3 ways surgeons operate →</a></div></div>' +
       '<ul class="chips" aria-label="Operations">' + chips + "</ul>" +
-      '<p class="hook" aria-live="polite">' + esc(op && op.hook ? op.hook : S.hook) +
-        (op && op.hook && op.hookSrc && S.sources[op.hookSrc] ? ' <a class="hook-src" href="#sources-' + op.hookSrc + '">(' + esc(S.sources[op.hookSrc].short) + ")</a>" : "") + "</p>" +
+      // The fact-and-question line shows only once an operation is picked (gallbladder uses S.hook).
+      (op ? '<p class="hook">' + esc(op.hook || S.hook) +
+        (op.hook && op.hookSrc && S.sources[op.hookSrc] ? ' <a class="hook-src" href="#sources-' + op.hookSrc + '">(' + esc(S.sources[op.hookSrc].short) + ")</a>" : "") + "</p>" : "") +
       '<div class="progress-row"><span class="count">Operations tried: ' + tried.length + " of " + S.operations.length + "</span>" +
       '<div class="btn-row" style="margin:0">' + bigPictureButton() + resetButton() + "</div></div>" +
       "</div>";
